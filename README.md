@@ -4,9 +4,9 @@ This repository contains three versions of the same account/password login inter
 
 ## Versions
 
-- `character-interaction-optimized`: static HTML, CSS, and JavaScript demo.
-- `login-demo-vite`: React + Vite + TypeScript + Tailwind implementation.
-- `login-demo-vue3`: Vue 3 + Vite implementation.
+- `login-demo-static`: static HTML, CSS, and JavaScript demo.
+- `login-demo-react`: React + Vite + TypeScript + Tailwind implementation.
+- `login-demo-vue`: Vue 3 + Vite implementation.
 
 The three versions share the same interaction model: the character scene follows the pointer by default, briefly reacts while the user types, and keeps the password-visible pose when the password field contains text and visibility is enabled.
 
@@ -14,16 +14,16 @@ The three versions share the same interaction model: the character scene follows
 
 ```text
 .
-|-- character-interaction-optimized/
+|-- login-demo-static/
 |   |-- demo.html
 |   `-- assets/
 |       |-- css/demo.css
 |       `-- js/character-scene.js
-|-- login-demo-vite/
+|-- login-demo-react/
 |   |-- src/
 |   |-- package.json
 |   `-- vite.config.ts
-|-- login-demo-vue3/
+|-- login-demo-vue/
 |   |-- src/
 |   |-- package.json
 |   `-- vite.config.js
@@ -40,19 +40,19 @@ The three versions share the same interaction model: the character scene follows
 Open this file directly in a browser:
 
 ```text
-character-interaction-optimized/demo.html
+login-demo-static/demo.html
 ```
 
 To check JavaScript syntax:
 
 ```powershell
-node --check .\character-interaction-optimized\assets\js\character-scene.js
+node --check .\login-demo-static\assets\js\character-scene.js
 ```
 
 ## React Demo
 
 ```powershell
-cd .\login-demo-vite
+cd .\login-demo-react
 npm install
 npm run dev
 ```
@@ -66,7 +66,7 @@ npm run build
 ## Vue 3 Demo
 
 ```powershell
-cd .\login-demo-vue3
+cd .\login-demo-vue
 npm install
 npm run dev
 ```

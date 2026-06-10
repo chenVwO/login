@@ -20,45 +20,45 @@ If a Codex session still points to the old path, reopen or switch the workspace 
 
 ```text
 D:\doc\code\Login\login
-├─ character-interaction-optimized
-│  ├─ demo.html
-│  └─ assets
-│     ├─ css
-│     │  └─ demo.css
-│     └─ js
-│        └─ character-scene.js
-├─ login-demo-vite
-│  ├─ index.html
-│  ├─ package.json
-│  ├─ vite.config.ts
-│  ├─ tailwind.config.ts
-│  ├─ tsconfig.json
-│  ├─ src
-│  │  ├─ App.tsx
-│  │  ├─ main.tsx
-│  │  ├─ index.css
-│  │  ├─ hooks
-│  │  │  └─ use-auth.tsx
-│  │  ├─ pages
-│  │  │  ├─ LoginPage.tsx
-│  │  │  ├─ ForgotPasswordPage.tsx
-│  │  │  └─ DashboardPage.tsx
-│  │  └─ components
-│  │     ├─ AnimatedCharacters.tsx
-│  │     ├─ InteractiveHoverButton.tsx
-│  │     ├─ ThemeProvider.tsx
-│  │     └─ ui
-│  └─ dist
-└─ login-demo-vue3
+├─ login-demo-static
+�? ├─ demo.html
+�? └─ assets
+�?    ├─ css
+�?    �? └─ demo.css
+�?    └─ js
+�?       └─ character-scene.js
+├─ login-demo-react
+�? ├─ index.html
+�? ├─ package.json
+�? ├─ vite.config.ts
+�? ├─ tailwind.config.ts
+�? ├─ tsconfig.json
+�? ├─ src
+�? �? ├─ App.tsx
+�? �? ├─ main.tsx
+�? �? ├─ index.css
+�? �? ├─ hooks
+�? �? �? └─ use-auth.tsx
+�? �? ├─ pages
+�? �? �? ├─ LoginPage.tsx
+�? �? �? ├─ ForgotPasswordPage.tsx
+�? �? �? └─ DashboardPage.tsx
+�? �? └─ components
+�? �?    ├─ AnimatedCharacters.tsx
+�? �?    ├─ InteractiveHoverButton.tsx
+�? �?    ├─ ThemeProvider.tsx
+�? �?    └─ ui
+�? └─ dist
+└─ login-demo-vue
    ├─ index.html
    ├─ package.json
    ├─ vite.config.js
    ├─ src
-   │  ├─ App.vue
-   │  ├─ main.js
-   │  ├─ style.css
-   │  └─ components
-   │     └─ AnimatedCharacters.vue
+   �? ├─ App.vue
+   �? ├─ main.js
+   �? ├─ style.css
+   �? └─ components
+   �?    └─ AnimatedCharacters.vue
    └─ dist
 ```
 
@@ -66,15 +66,15 @@ D:\doc\code\Login\login
 
 There are three implementations of the same login interface:
 
-1. `character-interaction-optimized`
+1. `login-demo-static`
    - Static HTML/CSS/JS version.
    - Best for copying into ordinary web projects.
 
-2. `login-demo-vite`
+2. `login-demo-react`
    - React + Vite + TypeScript + Tailwind version.
    - Uses a local simulated auth context.
 
-3. `login-demo-vue3`
+3. `login-demo-vue`
    - Vue 3 + Vite version.
    - Lightweight implementation with local component state.
 
@@ -116,17 +116,17 @@ The character animation behavior has been tuned several times. Preserve these ru
 Important implementation details:
 
 - Static version:
-  - File: `character-interaction-optimized/assets/js/character-scene.js`
+  - File: `login-demo-static/assets/js/character-scene.js`
   - `passwordVisible` is now a long-lived state whenever `password.length > 0 && password.visible`.
   - `passwordHidden` is only active during the short typing window.
 
 - React version:
-  - File: `login-demo-vite/src/components/AnimatedCharacters.tsx`
+  - File: `login-demo-react/src/components/AnimatedCharacters.tsx`
   - `isShowingPassword = passwordLength > 0 && showPassword`.
   - `isHidingPassword` is tied to the short input window.
 
 - Vue version:
-  - File: `login-demo-vue3/src/components/AnimatedCharacters.vue`
+  - File: `login-demo-vue/src/components/AnimatedCharacters.vue`
   - `isShowingPassword` is computed from `passwordLength > 0 && showPassword`.
   - `isHidingPassword` is tied to active password typing.
 
@@ -135,20 +135,20 @@ Important implementation details:
 Static version:
 
 ```powershell
-node --check .\character-interaction-optimized\assets\js\character-scene.js
+node --check .\login-demo-static\assets\js\character-scene.js
 ```
 
 React version:
 
 ```powershell
-cd D:\doc\code\Login\login\login-demo-vite
+cd D:\doc\code\Login\login\login-demo-react
 npm.cmd run build
 ```
 
 Vue 3 version:
 
 ```powershell
-cd D:\doc\code\Login\login\login-demo-vue3
+cd D:\doc\code\Login\login\login-demo-vue
 npm.cmd run build
 ```
 
@@ -157,14 +157,14 @@ npm.cmd run build
 React:
 
 ```powershell
-cd D:\doc\code\Login\login\login-demo-vite
+cd D:\doc\code\Login\login\login-demo-react
 npm.cmd run dev -- --host 127.0.0.1 --port 5173
 ```
 
 Vue 3:
 
 ```powershell
-cd D:\doc\code\Login\login\login-demo-vue3
+cd D:\doc\code\Login\login\login-demo-vue
 npm.cmd run dev -- --host 127.0.0.1 --port 5174
 ```
 
@@ -173,7 +173,7 @@ npm.cmd run dev -- --host 127.0.0.1 --port 5174
 - Static JS syntax check passed.
 - React build passed after the latest password-visible behavior update.
 - Vue 3 build passed after initial creation.
-- `login-demo-vue3` dependencies were installed with `npm.cmd install`.
+- `login-demo-vue` dependencies were installed with `npm.cmd install`.
 
 ## Notes For Future Work
 
