@@ -2,7 +2,7 @@
 
 This repository contains three versions of the same account/password login interface with an interactive character scene.
 
-![](D:\doc\code\Login\login\res\image\login.png)
+![Login Demo](./res/image/login.png)
 
 ## Versions
 
