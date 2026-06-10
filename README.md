@@ -2,6 +2,8 @@
 
 This repository contains three versions of the same account/password login interface with an interactive character scene.
 
+![image-20260610230036721](C:\Users\Jack\AppData\Roaming\Typora\typora-user-images\image-20260610230036721.png)
+
 ## Versions
 
 - `login-demo-static`: static HTML, CSS, and JavaScript demo.
